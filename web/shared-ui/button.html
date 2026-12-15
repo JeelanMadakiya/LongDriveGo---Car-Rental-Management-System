@@ -1,0 +1,24 @@
+{% comment %}
+Reusable Button / Link Component
+Params:
+- label (required)
+- href (optional: renders <a> if provided, otherwise <button>)
+- variant: primary | rust | secondary | ghost (default: primary)
+- type: button | submit (default: button)
+- extra_class: additional Tailwind utility classes
+{% endcomment %}
+{% if href %}
+  <a
+    href="{{ href }}"
+    class="{% if variant == 'rust' %}ldg-btn-rust{% elif variant == 'secondary' %}ldg-btn-secondary{% elif variant == 'ghost' %}ldg-btn-ghost{% else %}ldg-btn-primary{% endif %} {{ extra_class|default:'' }}"
+  >
+    {{ label }}
+  </a>
+{% else %}
+  <button
+    type="{{ type|default:'button' }}"
+    class="{% if variant == 'rust' %}ldg-btn-rust{% elif variant == 'secondary' %}ldg-btn-secondary{% elif variant == 'ghost' %}ldg-btn-ghost{% else %}ldg-btn-primary{% endif %} {{ extra_class|default:'' }}"
+  >
+    {{ label }}
+  </button>
+{% endif %}

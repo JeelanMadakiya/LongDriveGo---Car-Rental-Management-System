@@ -1,0 +1,24 @@
+{% comment %}
+Reusable Section Heading Component
+Params:
+- eyebrow (optional)
+- title (required)
+- description (optional)
+- align: left | center (default: left)
+{% endcomment %}
+<div class="{% if align == 'center' %}mx-auto max-w-2xl text-center{% else %}max-w-2xl{% endif %}">
+  {% if eyebrow %}
+    <p class="ldg-eyebrow {% if align == 'center' %}justify-center{% endif %}">
+      <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-gold" aria-hidden="true"></span>
+      {{ eyebrow }}
+    </p>
+  {% endif %}
+  <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+    {{ title }}
+  </h2>
+  {% if description %}
+    <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+      {{ description }}
+    </p>
+  {% endif %}
+</div>

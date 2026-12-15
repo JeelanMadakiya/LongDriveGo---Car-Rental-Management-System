@@ -1,0 +1,20 @@
+<section class="py-16 sm:py-20" aria-labelledby="rental-process-heading">
+  <div class="ldg-container">
+    {% include "shared-ui/section_heading.html" with eyebrow="Rental Process" title="Four clear steps to get on the road" description="Designed around real-world pickup and drop-off operations so drivers and hub teams stay aligned at every stage." %}
+
+    <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {% for item in rental_steps %}
+        <li class="ldg-card flex flex-col justify-between p-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-surface-border pb-4">
+              <span class="text-xs font-semibold uppercase tracking-widest text-ink-secondary">Step</span>
+              <span class="font-mono text-lg font-bold text-brand-gold">{{ item.step }}</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink-primary">{{ item.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{{ item.description }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

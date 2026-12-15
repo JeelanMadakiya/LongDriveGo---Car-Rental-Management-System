@@ -1,0 +1,29 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<section class="py-16 sm:py-24">
+  <div class="ldg-container max-w-3xl">
+    <div class="ldg-card p-8 sm:p-10">
+      <p class="ldg-eyebrow">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-gold" aria-hidden="true"></span>
+        {{ eyebrow }}
+      </p>
+      <h1 class="mt-3 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+        {{ heading }}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+        {{ description }}
+      </p>
+
+      <div class="mt-6">
+        {% include "shared-ui/alert.html" with variant="info" title="Week 1 Platform Foundation" message="Core PostgreSQL schemas, Django models, responsive layouts, and the REST API health endpoint are active. Interactive module workflows are planned for upcoming milestones." %}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="{% url 'home' %}" class="ldg-btn-primary">Return to Homepage</a>
+        <a href="/api/health/" class="ldg-btn-secondary">Inspect API Health</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

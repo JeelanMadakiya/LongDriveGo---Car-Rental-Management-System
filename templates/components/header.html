@@ -1,0 +1,105 @@
+{% load static %}
+<header class="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur-sm">
+  <div class="ldg-container">
+    <div class="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+      <!-- Brand Identity -->
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5 focus-visible:rounded-md">
+        <img
+          src="{% static 'images/logo-mark.svg' %}"
+          alt="LongDriveGo logo"
+          class="h-8 w-8 shrink-0"
+          width="32"
+          height="32"
+        />
+        <span class="flex flex-col leading-none">
+          <span class="text-lg font-extrabold tracking-tight text-brand-primary">
+            LongDrive<span class="text-brand-rust">Go</span>
+          </span>
+          <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-secondary">
+            Car Rental Mobility
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+        <a href="{% url 'home' %}" class="{% if active_nav == 'home' %}ldg-nav-link-active{% else %}ldg-nav-link{% endif %}">
+          Home
+        </a>
+        <a href="{% url 'explore-cars' %}" class="{% if active_nav == 'cars' %}ldg-nav-link-active{% else %}ldg-nav-link{% endif %}">
+          Explore Cars
+        </a>
+        <a href="{% url 'rental-hubs' %}" class="{% if active_nav == 'hubs' %}ldg-nav-link-active{% else %}ldg-nav-link{% endif %}">
+          Rental Hubs
+        </a>
+        <a href="{% url 'about' %}" class="{% if active_nav == 'about' %}ldg-nav-link-active{% else %}ldg-nav-link{% endif %}">
+          About
+        </a>
+        <a href="{% url 'contact' %}" class="{% if active_nav == 'contact' %}ldg-nav-link-active{% else %}ldg-nav-link{% endif %}">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Desktop Auth & Primary CTA -->
+      <div class="hidden items-center gap-2.5 lg:flex">
+        <a href="{% url 'sign-in' %}" class="ldg-btn-ghost px-3.5 py-2 text-sm">
+          Sign In
+        </a>
+        <a href="{% url 'register' %}" class="ldg-btn-secondary px-3.5 py-2 text-sm">
+          Register
+        </a>
+        <a href="{% url 'home' %}#fleet-search" class="ldg-btn-primary px-4 py-2 text-sm">
+          Book a Car
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded-md border border-surface-border p-2 text-ink-primary hover:bg-surface-bg lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span id="mobile-menu-icon-open">
+          {% include "shared-ui/icon.html" with name="menu" class="h-5 w-5" %}
+        </span>
+        <span id="mobile-menu-icon-close" class="hidden">
+          {% include "shared-ui/icon.html" with name="x" class="h-5 w-5" %}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden border-t border-surface-border bg-white lg:hidden">
+    <div class="ldg-container space-y-4 py-5">
+      <nav class="flex flex-col space-y-1" aria-label="Mobile navigation">
+        <a href="{% url 'home' %}" class="rounded-md px-3 py-2.5 text-sm font-medium {% if active_nav == 'home' %}bg-brand-primary/10 font-semibold text-brand-primary{% else %}text-ink-primary hover:bg-surface-bg{% endif %}">
+          Home
+        </a>
+        <a href="{% url 'explore-cars' %}" class="rounded-md px-3 py-2.5 text-sm font-medium {% if active_nav == 'cars' %}bg-brand-primary/10 font-semibold text-brand-primary{% else %}text-ink-primary hover:bg-surface-bg{% endif %}">
+          Explore Cars
+        </a>
+        <a href="{% url 'rental-hubs' %}" class="rounded-md px-3 py-2.5 text-sm font-medium {% if active_nav == 'hubs' %}bg-brand-primary/10 font-semibold text-brand-primary{% else %}text-ink-primary hover:bg-surface-bg{% endif %}">
+          Rental Hubs
+        </a>
+        <a href="{% url 'about' %}" class="rounded-md px-3 py-2.5 text-sm font-medium {% if active_nav == 'about' %}bg-brand-primary/10 font-semibold text-brand-primary{% else %}text-ink-primary hover:bg-surface-bg{% endif %}">
+          About
+        </a>
+        <a href="{% url 'contact' %}" class="rounded-md px-3 py-2.5 text-sm font-medium {% if active_nav == 'contact' %}bg-brand-primary/10 font-semibold text-brand-primary{% else %}text-ink-primary hover:bg-surface-bg{% endif %}">
+          Contact
+        </a>
+      </nav>
+
+      <div class="grid grid-cols-2 gap-2.5 border-t border-surface-border pt-4">
+        <a href="{% url 'sign-in' %}" class="ldg-btn-secondary w-full text-center">Sign In</a>
+        <a href="{% url 'register' %}" class="ldg-btn-secondary w-full text-center">Register</a>
+        <a href="{% url 'home' %}#fleet-search" class="ldg-btn-primary col-span-2 w-full text-center">
+          Book a Car
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
