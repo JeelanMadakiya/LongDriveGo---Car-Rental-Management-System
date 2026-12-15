@@ -1,0 +1,36 @@
+{% comment %}
+Reusable Alert Component
+Params:
+- variant: info | success | warning | error (default: info)
+- title (optional)
+- message (required)
+- dismissible (optional boolean)
+{% endcomment %}
+<div
+  role="alert"
+  class="flex items-start gap-3 rounded-md border px-4 py-3 text-sm {% if variant == 'error' %}border-brand-rust/30 bg-brand-rust/5 text-brand-rust{% elif variant == 'warning' %}border-brand-gold/30 bg-brand-gold/5 text-brand-gold{% elif variant == 'success' %}border-brand-primary/30 bg-brand-primary/5 text-brand-primary{% else %}border-surface-border bg-white text-ink-primary{% endif %}"
+>
+  <span class="mt-0.5 shrink-0">
+    {% if variant == 'error' or variant == 'warning' %}
+      {% include "shared-ui/icon.html" with name="alert-triangle" class="h-4 w-4" %}
+    {% elif variant == 'success' %}
+      {% include "shared-ui/icon.html" with name="check-circle" class="h-4 w-4" %}
+    {% else %}
+      {% include "shared-ui/icon.html" with name="info" class="h-4 w-4 text-brand-primary" %}
+    {% endif %}
+  </span>
+  <div class="flex-1">
+    {% if title %}<p class="font-semibold">{{ title }}</p>{% endif %}
+    <p class="{% if title %}mt-0.5 text-ink-secondary{% endif %}">{{ message }}</p>
+  </div>
+  {% if dismissible %}
+    <button
+      type="button"
+      data-dismiss-alert
+      class="shrink-0 rounded p-0.5 text-ink-secondary hover:text-ink-primary"
+      aria-label="Dismiss alert"
+    >
+      {% include "shared-ui/icon.html" with name="x" class="h-4 w-4" %}
+    </button>
+  {% endif %}
+</div>

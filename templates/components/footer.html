@@ -1,0 +1,80 @@
+{% load static %}
+<footer class="border-t border-surface-border bg-[#182421] text-white">
+  <div class="ldg-container py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Company Information -->
+      <div class="lg:col-span-4">
+        <a href="{% url 'home' %}" class="inline-flex items-center gap-2.5">
+          <img
+            src="{% static 'images/logo-mark.svg' %}"
+            alt="LongDriveGo mark"
+            class="h-8 w-8 shrink-0"
+            width="32"
+            height="32"
+          />
+          <span class="text-lg font-extrabold tracking-tight text-white">
+            LongDrive<span class="text-[#D7BE82]">Go</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+          LongDriveGo is a modern car rental management platform uniting customer reservations,
+          hub operations, and structured vehicle handovers.
+        </p>
+        <div class="mt-5 space-y-2 text-sm text-white/75">
+          <p class="flex items-center gap-2">
+            {% include "shared-ui/icon.html" with name="mail" class="h-4 w-4 text-[#D7BE82]" %}
+            <span>support@longdrivego.in</span>
+          </p>
+          <p class="flex items-center gap-2">
+            {% include "shared-ui/icon.html" with name="phone" class="h-4 w-4 text-[#D7BE82]" %}
+            <span>+91 1800-120-0194 (Toll-Free India)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Navigation -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D7BE82]">Navigation</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+          <li><a href="{% url 'home' %}" class="transition-colors hover:text-white">Home</a></li>
+          <li><a href="{% url 'explore-cars' %}" class="transition-colors hover:text-white">Explore Cars</a></li>
+          <li><a href="{% url 'rental-hubs' %}" class="transition-colors hover:text-white">Rental Hubs</a></li>
+          <li><a href="{% url 'about' %}" class="transition-colors hover:text-white">About Us</a></li>
+          <li><a href="{% url 'contact' %}" class="transition-colors hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D7BE82]">Customer Support</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+          <li><a href="{% url 'sign-in' %}" class="transition-colors hover:text-white">Manage a Booking</a></li>
+          <li><a href="{% url 'rental-hubs' %}" class="transition-colors hover:text-white">Hub Operating Hours</a></li>
+          <li><a href="{% url 'contact' %}" class="transition-colors hover:text-white">Handover Guidelines</a></li>
+          <li><a href="{% url 'contact' %}" class="transition-colors hover:text-white">Roadside Assistance Info</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Legal -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D7BE82]">Connect &amp; Legal</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">LinkedIn</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">Instagram</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">X (Twitter)</a></li>
+          <li><a href="{% url 'about' %}#privacy" class="transition-colors hover:text-white">Privacy Policy</a></li>
+          <li><a href="{% url 'about' %}#terms" class="transition-colors hover:text-white">Terms of Rental</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
+      <p>&copy; {% now "Y" %} LongDriveGo Mobility Systems India. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="{% url 'about' %}#privacy" class="hover:text-white">Privacy</a>
+        <a href="{% url 'about' %}#terms" class="hover:text-white">Terms</a>
+        <a href="/api/health/" class="hover:text-white">API Status</a>
+      </div>
+    </div>
+  </div>
+</footer>

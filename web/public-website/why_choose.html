@@ -1,0 +1,21 @@
+<section class="border-y border-surface-border bg-white py-16 sm:py-20" aria-labelledby="why-choose-heading">
+  <div class="ldg-container">
+    {% include "shared-ui/section_heading.html" with eyebrow="Why LongDriveGo" title="Engineered for clarity from booking to return" description="Every operational touchpoint—from hub scheduling to staff vehicle inspections—is structured for accountability and predictability." %}
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for pillar in service_pillars %}
+        <div class="rounded-lg border border-surface-border bg-surface-bg p-6">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-brand-primary/15 bg-white text-brand-primary">
+            {% include "shared-ui/icon.html" with name=pillar.icon class="h-5 w-5" %}
+          </div>
+          <h3 class="mt-4 text-base font-bold text-ink-primary">
+            {{ pillar.title }}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            {{ pillar.description }}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

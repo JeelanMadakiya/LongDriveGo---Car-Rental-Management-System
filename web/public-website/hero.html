@@ -1,0 +1,117 @@
+{% load static %}
+<section class="border-b border-surface-border bg-white">
+  <div class="ldg-container py-12 sm:py-16 lg:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Editorial Left Column -->
+      <div class="lg:col-span-6">
+        <p class="ldg-eyebrow">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-gold" aria-hidden="true"></span>
+          India Hub-to-Hub Car Rental Platform
+        </p>
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+          Dependable vehicles, transparent handovers, ready across Indian cities.
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+          LongDriveGo connects modern sedans, 7-seater SUVs, and electric vehicles across major
+          Indian airports and city hubs—with transparent ₹ daily pricing and documented condition
+          inspections from pickup to return.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#fleet-search" class="ldg-btn-primary px-5 py-3">
+            Book a Car
+            {% include "shared-ui/icon.html" with name="arrow-right" class="h-4 w-4" %}
+          </a>
+          <a href="{% url 'explore-cars' %}" class="ldg-btn-secondary px-5 py-3">
+            Explore Fleet
+          </a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-surface-border pt-6 sm:gap-6">
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-secondary">Pricing</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-primary">Clear Daily Rates</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-secondary">Handover</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-primary">Logged Inspections</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-secondary">Flexibility</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink-primary">Multi-Hub Drop-Off</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Architectural Hero Photograph -->
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-lg border border-surface-border bg-surface-bg shadow-card">
+          <img
+            src="{% static 'images/hero-car.jpg' %}"
+            alt="LongDriveGo touring sedan parked outside a modern architectural hub"
+            class="aspect-[16/10] w-full object-cover object-center"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrated Car Search Interface -->
+    <div id="fleet-search" class="mt-10 rounded-lg border border-surface-border bg-surface-bg p-5 shadow-subtle sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-primary">
+          Search Vehicles by Hub &amp; Schedule
+        </h2>
+        <span class="text-xs font-medium text-ink-secondary">
+          UI Preview — Live PostgreSQL catalog integration next milestone
+        </span>
+      </div>
+
+      <form id="hero-search-form" action="{% url 'explore-cars' %}" method="get" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-3">
+            <label for="pickup_hub" class="ldg-label">Pickup Hub</label>
+            <div class="relative">
+              <select id="pickup_hub" name="pickup_hub" class="ldg-input">
+                {% for hub in demo_hubs %}
+                  <option value="{{ hub }}">{{ hub }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="dropoff_hub" class="ldg-label">Drop-Off Hub</label>
+            <select id="dropoff_hub" name="dropoff_hub" class="ldg-input">
+              {% for hub in demo_hubs %}
+                <option value="{{ hub }}" {% if forloop.first %}selected{% endif %}>{{ hub }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="pickup_date" class="ldg-label">Pickup Date</label>
+            <input id="pickup_date" name="pickup_date" type="date" class="ldg-input" required />
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="return_date" class="ldg-label">Return Date</label>
+            <input id="return_date" name="return_date" type="date" class="ldg-input" required />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
+            <button type="submit" class="ldg-btn-rust w-full py-2.5">
+              <span
+                data-btn-spinner
+                class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                aria-hidden="true"
+              ></span>
+              {% include "shared-ui/icon.html" with name="search" class="h-4 w-4" %}
+              <span data-btn-label>Search Fleet</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="search-form-feedback" class="hidden" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
